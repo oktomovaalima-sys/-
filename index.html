@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Жээнтек той</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #fff0f2;
+  color: #925c70;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(145deg,#fff8f5,#f5d5df);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: 1s;
+}
+
+#cover.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.small {
+  letter-spacing: 4px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.cover-name {
+  font-family: 'Marck Script';
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #ad6480;
+}
+
+.envelope {
+  width: 300px;
+  height: 200px;
+  position: relative;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 15px #b77b8c55);
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  background: #eeb7c7;
+}
+
+.letter {
+  position: absolute;
+  inset: 10px;
+  background: white;
+  display: grid;
+  place-items: center;
+  font-family: 'Marck Script';
+  font-size: 30px;
+}
+
+.left {
+  position: absolute;
+  inset: 0;
+  background: #f6ccd6;
+  clip-path: polygon(0 0,50% 55%,0 100%);
+}
+
+.right {
+  position: absolute;
+  inset: 0;
+  background: #e9b0c0;
+  clip-path: polygon(100% 0,50% 55%,100% 100%);
+}
+
+.bottom {
+  position: absolute;
+  inset: 0;
+  background: #f2c1ce;
+  clip-path: polygon(0 100%,50% 40%,100% 100%);
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #f9d7df;
+  clip-path: polygon(0 0,100% 0,50% 60%);
+  transform-origin: top;
+  transition: .8s;
+}
+
+.bow {
+  position: absolute;
+  z-index: 4;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 48px;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .bow {
+  opacity: 0;
+}
+
+.envelope.open .letter {
+  transform: translateY(-80px);
+  transition: .8s;
+}
+
+.tap {
+  margin-top: 40px;
+  font-size: 15px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+#invitation {
+  display: none;
+  min-height: 100vh;
+  padding: 20px 12px;
+  background: #fbe9ec;
+}
+
+#invitation.show {
+  display: block;
+  animation: appear 1.5s;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  max-width: 520px;
+  margin: auto;
+  padding: 55px 22px 30px;
+  text-align: center;
+  background: #fffaf8;
+  border: 2px solid #edc3ce;
+  border-radius: 180px 180px 20px 20px;
+  box-shadow: 0 10px 30px #bd849433;
+}
+
+h1 {
+  font-size: 42px;
+  font-weight: 400;
+  color: #b36b83;
+}
+
+.names {
+  font-family: 'Marck Script';
+  font-size: 39px;
+  margin: 15px 0;
+  color: #a65372;
+}
+
+.names span { color: #d58ca2; }
+
+.label {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #bd8194;
+}
+
+.description {
+  font-size: 23px;
+  line-height: 1.5;
+  margin: 25px 0;
+}
+
+.line {
+  width: 70%;
+  height: 1px;
+  background: #e8c0cc;
+  margin: 25px auto;
+}
+
+.detail {
+  background: #fff0f3;
+  border: 1px solid #efd1d9;
+  border-radius: 15px;
+  padding: 17px;
+  margin: 13px 0;
+}
+
+.detail span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #bd8194;
+  margin-bottom: 8px;
+}
+
+.detail strong {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.host {
+  font-family: 'Marck Script';
+  font-size: 36px;
+  margin: 10px;
+  color: #a65372;
+}
+
+.closing {
+  font-family: 'Marck Script';
+  font-size: 27px;
+  margin: 25px 0;
+}
+
+.photo {
+  width: 100%;
+  display: block;
+  border: 5px solid white;
+  border-radius: 12px;
+  margin: 20px auto;
+  box-shadow: 0 5px 15px #bd849433;
+}
+
+.footer {
+  font-family: 'Marck Script';
+  font-size: 26px;
+  margin-top: 25px;
+}
+
+.music {
+  position: fixed;
+  z-index: 20;
+  right: 15px;
+  top: 15px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #d98da4;
+  color: white;
+  font-size: 22px;
+}
+
+.heart {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  animation: fall 6s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="assets/music.mp3" loop></audio>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">♫</button>
+
+<section id="cover">
+
+  <p class="small">СИЗГЕ ӨЗГӨЧӨ ЧАКЫРУУ</p>
+
+  <div class="cover-name">Жылдызбек & Апиза</div>
+
+  <div class="envelope" id="envelope" onclick="openInvitation()">
+    <div class="back"></div>
+    <div class="letter">Чакыруу ♡</div>
+    <div class="left"></div>
+    <div class="right"></div>
+    <div class="bottom"></div>
+    <div class="flap"></div>
+    <div class="bow">🎀</div>
+  </div>
+
+  <p class="tap">Конвертти ачуу үчүн басыңыз</p>
+
+</section>
+
+<section id="invitation">
+
+<div class="card">
+
+  <p class="label">ЧАКЫРУУ</p>
+
+  <h1>Жээнтек той</h1>
+
+  <div class="names">
+    Жылдызбек <span>&</span> Апиза
+  </div>
+
+  <div class="line"></div>
+
+  <p class="description">
+    Урматтуу коноктор!<br>
+    Сиздерди биздин кубанычтуу күнүбүзгө
+    келип, жакшылыгыбызга күбө болуп
+    кетүүгө чакырабыз!
+  </p>
+
+  <div class="detail">
+    <span>ТОЙ КҮНҮ</span>
+    <strong>3-декабрь</strong>
+  </div>
+
+  <div class="detail">
+    <span>ТОЙ БАШТАЛАТ</span>
+    <strong>Саат 11:00</strong>
+  </div>
+
+  <div class="detail">
+    <span>ТОЙДУН ДАРЕГИ</span>
+    <strong>Бишкек шаары<br>Береговая көчөсү, 33-үй</strong>
+  </div>
+
+  <div class="line"></div>
+
+  <p class="label">ТОЙ ЭЭЛЕРИ</p>
+
+  <div class="host">Жылдызбек & Апиза</div>
+
+  <p class="closing">
+    Тойго келип, конок болуп кетиңиздер!
+  </p>
+
+  <img class="photo"
+       src="assets/background.jpeg"
+       alt="Эне жана бөбөк">
+
+  <img class="photo"
+       src="assets/baby.jpeg"
+       alt="Улуттук кийимчен бөбөк">
+
+  <p class="footer">
+    Сиздерди чыдамсыздык менен күтөбүз! ♡
+  </p>
+
+</div>
+</section>
+
+<script>
+let opened = false;
+let playing = false;
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+function openInvitation() {
+  if (opened) return;
+  opened = true;
+
+  document.getElementById("envelope").classList.add("open");
+
+  music.play().then(() => {
+    playing = true;
+    musicBtn.innerHTML = "Ⅱ";
+  }).catch(() => {});
+
+  setTimeout(() => {
+    document.getElementById("cover").classList.add("hide");
+  }, 800);
+
+  setTimeout(() => {
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("invitation").classList.add("show");
+    createHearts();
+  }, 1600);
+}
+
+function toggleMusic() {
+  if (playing) {
+    music.pause();
+    playing = false;
+    musicBtn.innerHTML = "♫";
+  } else {
+    music.play().then(() => {
+      playing = true;
+      musicBtn.innerHTML = "Ⅱ";
+    }).catch(() => {});
+  }
+}
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["♡","♥","❀"][Math.floor(Math.random()*3)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.color = "#d98da4";
+    heart.style.fontSize = "22px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 900);
+}
+</script>
+
+</body>
+</html>
